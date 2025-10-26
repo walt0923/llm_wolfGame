@@ -1,0 +1,198 @@
+/* ===== Reset ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; width: 100%; overflow: hidden; }
+
+/* ===== Layout ===== */
+.main-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #fff6fa;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* ===== Left Sidebar — Player List ===== */
+.player-list {
+  background: #ffe6f0;
+  border-radius: 20px;
+  padding: 24px 16px;
+  width: 300px;
+  box-shadow: 0 2px 8px #f8d6e6;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.player-list h2 {
+  color: #e85ca7;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.player-list ul { list-style: none; }
+
+.player-list li {
+  display: flex;
+  flex-wrap: wrap;          /* 長名字換行 */
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f8d6e6;
+  font-size: 16px;
+}
+.player-list li:last-child { border-bottom: none; }
+
+.player-number { color: #ff69b4; font-weight: bold; margin-right: 8px; }
+.player-mbti { color: rgb(88, 88, 255); font-weight: bold; margin-right: 8px; }
+.player-career { color: #e6a23c; margin-right: 8px; }
+.player-name   { color: #ff4081; margin-right: 8px; }
+.player-status { font-weight: bold; }
+
+.player-list li.alive .player-status { color: #1abc9c; }
+.player-list li.dead  .player-status { color: #e74c3c; }
+
+.player-list li.dead {
+  color: #888;
+  text-decoration: line-through;
+}
+
+/* ===== Middle Panel — Game Progress ===== */
+.game-progress {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #fff0f6;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px #f8d6e6;
+  height: 100%;
+}
+
+/* Navigation buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.nav-buttons button {
+  background: #e85ca7;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.nav-buttons button:disabled { opacity: 0.4; cursor: default; }
+.nav-buttons span {
+  font-weight: bold;
+  font-size: 18px;
+  color: #a03a6c;
+}
+
+/* Log box */
+.log-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  white-space: pre-line;      /* 保留換行 */
+}
+.log-event { margin-bottom: 10px; font-size: 16px; color: #333; }
+.log-event.log-info   span { color: #a03a6c; }
+.log-event.log-speak  span { color: #4a4a4a; }
+.log-event.log-career span { color: #6a1b4d; }
+.log-event.log-death  span { color: #e74c3c; }
+
+/* ===== Cute Vote Table ===== */
+.vote-table-wrapper {           /* 包一層可讓表格置中 & 限寬 */
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+.vote-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 240px;
+  width: fit-content;
+  font-size: 14px;
+  border-radius: 10px;
+  overflow: hidden;            /* 讓圓角生效 */
+  box-shadow: 0 1px 4px #eecde2;
+}
+.vote-table th,
+.vote-table td {
+  padding: 6px 12px;
+  text-align: center;
+}
+.vote-table th {
+  background: #ffe1ee;
+  color: #a03a6c;
+  font-weight: 700;
+}
+.vote-table tr:nth-child(even) td { background: #fff7fb; }
+.vote-table tr:nth-child(odd)  td { background: #ffffff; }
+.vote-table td {
+  color: #4a4a4a;
+  border: none;
+}
+
+/* Bottom start-game button */
+.start-btn.bottom {
+  background: #e85ca7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #f8d6e6;
+  margin-top: 12px;
+  align-self: center;
+}
+.start-btn.bottom:hover { background: #ff69b4; }
+
+/* 結算彈窗 */
+/* === 勝負彈窗：加強可讀性 === */
+.game-end-popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);      /* 背景加深，主體更突出 */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+.game-end-popup .popup-content{
+  background:#fff1f6;              /* 更亮的底色 */
+  padding:28px 40px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  max-width:90vw;
+}
+.game-end-popup h3{
+  margin:0 0 12px;
+  color:#c2185b;                   /* 深莓紅 */
+  font-size:22px;
+  font-weight:800;
+}
+.game-end-popup p{
+  margin:0 0 20px;
+  color:#333;
+  font-size:18px;
+  line-height:1.4;
+}
+.game-end-popup button{
+  background:#e85ca7;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 32px;
+  font-size:16px;
+  cursor:pointer;
+  transition:background .15s ease;
+}
+.game-end-popup button:hover{ background:#d81b60; }
